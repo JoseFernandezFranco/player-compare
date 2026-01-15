@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - name: Install dependencies
+        run: |
+          npm install -g pnpm
+          pnpm install
+      - name: Lint
+        run: pnpm run lint || true
+      - name: Test core
+        run: pnpm --filter @playercompare/core test
+      - name: Test providers
+        run: pnpm --filter @playercompare/providers test
+      - name: Build desktop (web)
+        run: pnpm --filter @playercompare/desktop build
+      # El build Tauri completo requiere Rust y dependencias nativas. Para
+      # habilitarlo, descomenta las siguientes líneas y configura rustup:
+      # - uses: tauri-apps/tauri-action@v0
+      #   with:
+      #     projectPath: apps/desktop

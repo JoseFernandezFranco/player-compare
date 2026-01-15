@@ -1,0 +1,19 @@
+{
+  "name": "player-compare-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo for the PlayerCompare desktop application and supporting packages.",
+  "author": "Your Name",
+  "license": "MIT",
+  "scripts": {
+    "bootstrap": "npm install && (cd packages/core && npm install) && (cd packages/providers && npm install) && (cd apps/desktop && npm install)",
+    "build": "npm run build -w apps/desktop",
+    "test": "npm run test -w packages/core && npm run test -w packages/providers",
+    "lint": "npm run lint -w packages/core && npm run lint -w packages/providers && npm run lint -w apps/desktop"
+  },
+  "workspaces": [
+    "packages/core",
+    "packages/providers",
+    "apps/desktop"
+  ]
+}
